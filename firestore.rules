@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\\\-]+$'); 
+    }
+    
+    function isValidWorkoutLog(data) {
+      return data.keys().hasAll(['id', 'workoutId', 'title', 'dateString', 'timestamp', 'durationMinutes', 'target', 'thumbnail', 'deviceId'])
+        && data.keys().size() == 9
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.workoutId is string && data.workoutId.size() >= 1 && data.workoutId.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.dateString is string && data.dateString.size() == 10
+        && data.timestamp is int
+        && data.durationMinutes is int && data.durationMinutes > 0
+        && data.target is string && data.target.size() >= 1 && data.target.size() <= 128
+        && data.thumbnail is string && data.thumbnail.size() >= 1 && data.thumbnail.size() <= 1000
+        && data.deviceId is string && data.deviceId.size() >= 1 && data.deviceId.size() <= 128;
+    }
+
+    match /workout_logs/{logId} {
+      // Allow read/list of workout logs, optionally query with where filters
+      allow read: if true;
+      allow create: if isValidId(logId) && isValidWorkoutLog(request.resource.data);
+      allow update: if false; // Logs are immutable
+      allow delete: if true; // Allow deletion (clear log history)
+    }
+  }
+}

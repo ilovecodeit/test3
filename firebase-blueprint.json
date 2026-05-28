@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Daily workout completion records",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the log entry"
+        },
+        "workoutId": {
+          "type": "string",
+          "description": "ID of the workout performed"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the workout"
+        },
+        "dateString": {
+          "type": "string",
+          "description": "Date of completion in YYYY.MM.DD format"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Epoch timestamp of compilation"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Duration in minutes"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target body area/focus"
+        },
+        "thumbnail": {
+          "type": "string",
+          "description": "Workout cover thumbnail URL"
+        }
+      },
+      "required": ["id", "workoutId", "title", "dateString", "timestamp", "durationMinutes", "target", "thumbnail"]
+    }
+  },
+  "firestore": {
+    "/workout_logs/{logId}": {
+      "schema": "WorkoutLog",
+      "description": "Collection of completed workout logs"
+    }
+  }
+}

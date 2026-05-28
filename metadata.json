@@ -1,0 +1,8 @@
+{
+  "name": "Remix: 공유용: 홈트레이닝 플랫폼",
+  "description": "매일 하루 딱 하나의 맞춤 홈트레이닝을 추천하여 선택의 번거로움을 줄이고 건강한 운동 습관을 만들어 주는 홈트 건강 비서",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
